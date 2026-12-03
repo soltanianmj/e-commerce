@@ -1,0 +1,362 @@
+[
+  {
+    "id": "amouage",
+    "name": "Amouage",
+    "persian_name": "آمواج",
+    "slug": "amouage",
+    "logo": "/brands/amouage.svg",
+    "description": "آمواج برندی لوکس عمانی است که با استفاده از مواد اولیه نادر و ترکیبات غنی، عطرهایی فاخر، شرقی و ماندگار با شخصیتی اشرافی ارائه می‌دهد."
+  },
+  {
+    "id": "antonio-banderas",
+    "name": "Antonio Banderas",
+    "persian_name": "آنتونیو باندراس",
+    "slug": "antonio-banderas",
+    "logo": "/brands/antonio-banderas.svg",
+    "description": "برند آنتونیو باندراس با عطرهای مردانه جذاب و مقرون‌به‌صرفه، رایحه‌هایی متمایز برای مردان مدرن و بااعتمادبه‌نفس ارائه می‌دهد."
+  },
+  {
+    "id": "aramis",
+    "name": "Aramis",
+    "persian_name": "ارامیس",
+    "slug": "aramis",
+    "logo": "/brands/aramis.svg",
+    "description": "ارامیس، برند آمریکایی با میراثی کلاسیک، عطرهایی مردانه، اصیل و پرقدرت با رایحه‌هایی گرم و ماندگار برای مردان باوقار ارائه می‌دهد."
+  },
+  {
+    "id": "azzaro",
+    "name": "Azzaro",
+    "persian_name": "آزارو",
+    "slug": "azzaro",
+    "logo": "/brands/azzaro.svg",
+    "description": "آزارو، خانه مد و عطرسازی فرانسوی، با عطرهایی مردانه، کلاسیک و پرقدرت، رایحه‌هایی شیک و ماندگار برای مردان بااعتمادبه‌نفس ارائه می‌دهد."
+  },
+  {
+    "id": "burberry",
+    "name": "Burberry",
+    "persian_name": "بربری",
+    "slug": "burberry",
+    "logo": "/brands/burberry.svg",
+    "description": "بربری، برند لوکس بریتانیایی، با عطرهایی کلاسیک، شیک و اصیل، رایحه‌هایی باکلاس و ماندگار با الهام از میراث بریتانیایی ارائه می‌دهد."
+  },
+  {
+    "id": "bvlgari",
+    "name": "Bvlgari",
+    "persian_name": "بولگاری",
+    "slug": "bvlgari",
+    "logo": "/brands/bvlgari.svg",
+    "description": "بولگاری، برند لوکس ایتالیایی، با عطرهایی شکوهمند و ظرافتی بی‌نظیر، تجربه‌ای از تجمل و هنر رایحه‌سازی را به ارمغان می‌آورد."
+  },
+  {
+    "id": "calvin-klein",
+    "name": "Calvin Klein",
+    "persian_name": "کلوین کلاین",
+    "slug": "calvin-klein",
+    "logo": "/brands/calvin-klein.svg",
+    "description": "کلوین کلاین، برند آمریکایی با روحیه‌ای مینیمال و مدرن، عطرهایی ساده، شیک و بی‌زمان برای زنان و مردان با سبک زندگی امروزی ارائه می‌دهد."
+  },
+  {
+    "id": "creed",
+    "name": "Creed",
+    "persian_name": "کرید",
+    "slug": "creed",
+    "logo": "/brands/creed.svg",
+    "description": "کرید خانه عطرسازی قدیمی و اشرافی فرانسوی است که با رایحه‌های دست‌ساز و مواد اولیه ممتاز، عطرهایی کلاسیک و ماندگار خلق می‌کند."
+  },
+  {
+    "id": "davidoff",
+    "name": "Davidoff",
+    "persian_name": "دیویدوف",
+    "slug": "davidoff",
+    "logo": "/brands/davidoff.svg",
+    "description": "دیویدوف برندی سوئیسی با میراثی در فرهنگ سیگار و لوکس است که عطرهایی مردانه، کلاسیک و پرقدرت با رایحه‌هایی گرم و ماندگار ارائه می‌دهد."
+  },
+  {
+    "id": "dior",
+    "name": "Dior",
+    "persian_name": "دیور",
+    "slug": "dior",
+    "logo": "/brands/dior.svg",
+    "description": "دیور، نماد شیک و لوکس فرانسوی، با عطرهای نمادین و بدیع خود، ظرافت، زنانگی و مردانگی را در قالب رایحه‌هایی فراموش‌نشدنی به تصویر می‌کشد."
+  },
+  {
+    "id": "dsquared",
+    "name": "Dsquared",
+    "persian_name": "دی‌اسکوئرد",
+    "slug": "dsquared",
+    "logo": "/brands/dsquared.svg",
+    "description": "دی‌اسکوئرد برندی ایتالیایی با روحیه‌ای جوان، جسور و مدگرا است که عطرهایی پرانرژی، مدرن و متمایز برای افراد خلاق و ماجراجو ارائه می‌دهد."
+  },
+  {
+    "id": "dunhill",
+    "name": "Dunhill",
+    "persian_name": "دان هیل",
+    "slug": "dunhill",
+    "logo": "/brands/dunhill.svg",
+    "description": "دان هیل، برند لوکس بریتانیایی، با عطرهایی مردانه، کلاسیک و اصیل، رایحه‌هایی شیک و باوقار برای مردان مدرن و خوش‌پوش ارائه می‌دهد."
+  },
+  {
+    "id": "emper",
+    "name": "Emper",
+    "persian_name": "امپر",
+    "slug": "emper",
+    "logo": "/brands/emper.svg",
+    "description": "امپر برندی اسپانیایی است که با عطرهایی جوان‌پسند، پرانرژی و مقرون‌به‌صرفه، رایحه‌هایی شاد و روزمره برای زنان و مردان ارائه می‌دهد."
+  },
+  {
+    "id": "giorgio-armani",
+    "name": "Giorgio Armani",
+    "persian_name": "جورجیو آرمانی",
+    "slug": "giorgio-armani",
+    "logo": "/brands/giorgio-armani.svg",
+    "description": "جورجیو آرمانی، نماد شیک و ظرافت ایتالیایی، با عطرهایی مدرن، مینیمال و لوکس، رایحه‌هایی بی‌زمان و باکلاس برای زنان و مردان ارائه می‌دهد."
+  },
+  {
+    "id": "givenchy",
+    "name": "Givenchy",
+    "persian_name": "ژیوانشی",
+    "slug": "givenchy",
+    "logo": "/brands/givenchy.svg",
+    "description": "ژیوانشی، خانه مد و عطرسازی فرانسوی، با عطرهایی لوکس، ظریف و مدرن، رایحه‌هایی شیک و فراموش‌نشدنی برای زنان و مردان خلق می‌کند."
+  },
+  {
+    "id": "gucci",
+    "name": "Gucci",
+    "persian_name": "گوچی",
+    "slug": "gucci",
+    "logo": "/brands/gucci.svg",
+    "description": "گوچی، نماد تجمل و مد ایتالیایی، با عطرهایی جسور، مدرن و لوکس، رایحه‌هایی متمایز و شیک برای افراد بااعتمادبه‌نفس و مدگرا ارائه می‌دهد."
+  },
+  {
+    "id": "guerlain",
+    "name": "Guerlain",
+    "persian_name": "گرلن",
+    "slug": "guerlain",
+    "logo": "/brands/guerlain.svg",
+    "description": "گرلن یکی از قدیمی‌ترین خانه‌های عطرسازی فرانسه است که با میراثی غنی و رایحه‌های هنرمندانه، عطرهایی فاخر و ماندگار برای نسل‌ها ارائه می‌دهد."
+  },
+  {
+    "id": "hugo-boss",
+    "name": "Hugo Boss",
+    "persian_name": "هوگو باس",
+    "slug": "hugo-boss",
+    "logo": "/brands/hugo-boss.svg",
+    "description": "هوگو باس برندی آلمانی با تمرکز بر مدرنیته و ظرافت است که عطرهایی شیک، پرقدرت و مناسب سبک زندگی فعال و حرفه‌ای ارائه می‌دهد."
+  },
+  {
+    "id": "issey-miyake",
+    "name": "Issey Miyake",
+    "persian_name": "ایسی میاکه",
+    "slug": "issey-miyake",
+    "logo": "/brands/issey-miyake.svg",
+    "description": "ایسی میاکه، طراح و برند ژاپنی، با عطرهایی مینیمال، تازه و خلاقانه، رایحه‌هایی منحصربه‌فرد با الهام از طبیعت و آب خلق می‌کند."
+  },
+  {
+    "id": "j-del-pozo",
+    "name": "J. Del Pozo",
+    "persian_name": "جی دل پوزو",
+    "slug": "j-del-pozo",
+    "logo": "/brands/j-del-pozo.svg",
+    "description": "جی دل پوزو برند اسپانیایی با عطرهایی ظریف و مدرن است که ترکیبی از سنت و نوآوری را در رایحه‌هایی زنانه و مردانه ارائه می‌دهد."
+  },
+  {
+    "id": "jaguar",
+    "name": "Jaguar",
+    "persian_name": "جگوار",
+    "slug": "jaguar",
+    "logo": "/brands/jaguar.svg",
+    "description": "جگوار، برند خودروسازی لوکس بریتانیایی، با عطرهایی مردانه، پرقدرت و شیک، رایحه‌هایی متمایز و باکلاس برای مردان مدرن ارائه می‌دهد."
+  },
+  {
+    "id": "kenzo",
+    "name": "Kenzo",
+    "persian_name": "کنزو",
+    "slug": "kenzo",
+    "logo": "/brands/kenzo.svg",
+    "description": "کنزو برندی فرانسوی با روحیه‌ای ژاپنی است که با عطرهای شاد، طبیعت‌گرا و پرانرژی، رایحه‌هایی متمایز و الهام‌بخش ارائه می‌دهد."
+  },
+  {
+    "id": "korloff",
+    "name": "Korloff",
+    "persian_name": "کورلوف",
+    "slug": "korloff",
+    "logo": "/brands/korloff.svg",
+    "description": "کورلوف، برند لوکس فرانسوی با میراث جواهرسازی، عطرهایی نفیس، درخشان و اشرافی با رایحه‌هایی متمایز و ماندگار ارائه می‌دهد."
+  },
+  {
+    "id": "lalique",
+    "name": "Lalique",
+    "persian_name": "لالیک",
+    "slug": "lalique",
+    "logo": "/brands/lalique.svg",
+    "description": "لالیک، برند لوکس فرانسوی، با تلفیق هنر شیشه‌گری و عطرسازی، رایحه‌هایی نفیس و هنرمندانه با بسته‌بندی‌های کریستالی بی‌همتا خلق می‌کند."
+  },
+  {
+    "id": "lancome",
+    "name": "Lancome",
+    "persian_name": "لانکوم",
+    "slug": "lancome",
+    "logo": "/brands/lancome.svg",
+    "description": "لانکوم، خانه عطرسازی لوکس فرانسوی، با عطرهایی زنانه، ظریف و رمانتیک، رایحه‌هایی شیک و فراموش‌نشدنی با الهام از پاریس ارائه می‌دهد."
+  },
+  {
+    "id": "lanvin",
+    "name": "Lanvin",
+    "persian_name": "لانوان",
+    "slug": "lanvin",
+    "logo": "/brands/lanvin.svg",
+    "description": "لانوان، قدیمی‌ترین خانه مد فرانسوی، با عطرهایی کلاسیک، زنانه و ظریف، رایحه‌هایی رمانتیک و ماندگار با میراثی غنی ارائه می‌دهد."
+  },
+  {
+    "id": "loewe",
+    "name": "Loewe",
+    "persian_name": "لووه",
+    "slug": "loewe",
+    "logo": "/brands/loewe.svg",
+    "description": "لووه، خانه مد اسپانیایی، با عطرهایی متمایز و هنری که الهام‌گرفته از طبیعت و صنایع دستی است، رایحه‌هایی اصیل و لوکس ارائه می‌دهد."
+  },
+  {
+    "id": "mont-blanc",
+    "name": "Mont Blanc",
+    "persian_name": "مون بلان",
+    "slug": "mont-blanc",
+    "logo": "/brands/mont-blanc.svg",
+    "description": "مون بلان، برند لوکس آلمانی، با عطرهایی شیک، مردانه و کلاسیک، رایحه‌هایی باکلاس و ماندگار برای افراد حرفه‌ای و شیک‌پسند ارائه می‌دهد."
+  },
+  {
+    "id": "nasomatto",
+    "name": "Nasomatto",
+    "persian_name": "نازوماتو",
+    "slug": "nasomatto",
+    "logo": "/brands/nasomatto.svg",
+    "description": "نازوماتو برندی هنری و آوانگارد هلندی است که با عطرهایی تجربی، جسور و مفهومی، رایحه‌هایی منحصربه‌فرد برای علاقه‌مندان به عطرهای خاص خلق می‌کند."
+  },
+  {
+    "id": "olfactive-studio",
+    "name": "Olfactive Studio",
+    "persian_name": "اولفکتیو استودیو",
+    "slug": "olfactive-studio",
+    "logo": "/brands/olfactive-studio.svg",
+    "description": "اولفکتیو استودیو برندی نوآور است که با الهام از عکاسی، رایحه‌هایی هنری و مفهومی خلق می‌کند و تجربه‌ای حسی و بصری از عطر ارائه می‌دهد."
+  },
+  {
+    "id": "paco-rabanne",
+    "name": "Paco Rabanne",
+    "persian_name": "پاکو رابان",
+    "slug": "paco-rabanne",
+    "logo": "/brands/paco-rabanne.svg",
+    "description": "پاکو رابان، برند فرانسوی با روحیه‌ای جسور و آینده‌نگر، عطرهایی مدرن، پرانرژی و متمایز برای افراد خلاق و ماجراجو ارائه می‌دهد."
+  },
+  {
+    "id": "parfums-de-marly",
+    "name": "Parfums de Marly",
+    "persian_name": "پرفیوم د مارلی",
+    "slug": "parfums-de-marly",
+    "logo": "/brands/parfums-de-marly.svg",
+    "description": "پرفیوم د مارلی با الهام از شکوه دربار لویی پانزدهم، عطرهایی فاخر، پرقدرت و اشرافی با ترکیبات غنی و ماندگار ارائه می‌دهد."
+  },
+  {
+    "id": "police",
+    "name": "Police",
+    "persian_name": "پلیس",
+    "slug": "police",
+    "logo": "/brands/police.svg",
+    "description": "پلیس برندی ایتالیایی با عطرهایی جوان‌پسند، پرانرژی و شیک است که برای افراد ماجراجو و مدرن رایحه‌هایی جذاب و مقرون‌به‌صرفه ارائه می‌دهد."
+  },
+  {
+    "id": "roberto-cavalli",
+    "name": "Roberto Cavalli",
+    "persian_name": "روبرتو کاوالی",
+    "slug": "roberto-cavalli",
+    "logo": "/brands/roberto-cavalli.svg",
+    "description": "روبرتو کاوالی، برند ایتالیایی با روحیه‌ای جسور و پرزرق‌وبرق، عطرهایی پرشور، زنانه و اغواگر با طراحی‌های چشم‌نواز ارائه می‌دهد."
+  },
+  {
+    "id": "roberto-vizzari",
+    "name": "Roberto Vizzari",
+    "persian_name": "روبرتو ویزاری",
+    "slug": "roberto-vizzari",
+    "logo": "/brands/roberto-vizzari.svg",
+    "description": "روبرتو ویزاری برندی ایتالیایی است که با عطرهایی ظریف، مدرن و خلاقانه، رایحه‌هایی متمایز و شیک برای زنان و مردان ارائه می‌دهد."
+  },
+  {
+    "id": "splendor",
+    "name": "Splendor",
+    "persian_name": "اسپلندور",
+    "slug": "splendor",
+    "logo": "/brands/splendor.svg",
+    "description": "اسپلندور برندی است که با عطرهایی شاد، جوان‌پسند و مقرون‌به‌صرفه، رایحه‌هایی دلنشین و پرانرژی برای استفاده روزمره ارائه می‌دهد."
+  },
+  {
+    "id": "the-house-of-oud",
+    "name": "The House of Oud",
+    "persian_name": "د هاوس آو عود",
+    "slug": "the-house-of-oud",
+    "logo": "/brands/the-house-of-oud.svg",
+    "description": "د هاوس آو عود برندی ایتالیایی است که با تمرکز بر عود و مواد اولیه کمیاب، رایحه‌هایی اصیل، گرم و ماندگار با شخصیتی شرقی و لوکس ارائه می‌دهد."
+  },
+  {
+    "id": "tom-ford",
+    "name": "Tom Ford",
+    "persian_name": "تام فورد",
+    "slug": "tom-ford",
+    "logo": "/brands/tom-ford.svg",
+    "description": "تام فورد برندی لوکس و جسور است که با عطرهایی مدرن، حسی و پیچیده، مرزهای رایحه‌سازی را جابه‌جا کرده و تجربه‌ای فاخر و اغواگر ارائه می‌دهد."
+  },
+  {
+    "id": "tous",
+    "name": "Tous",
+    "persian_name": "توس",
+    "slug": "tous",
+    "logo": "/brands/tous.svg",
+    "description": "توس برند اسپانیایی با عطرهایی لطیف، شاد و زنانه است که با الهام از جواهرات و ظرافت، رایحه‌هایی دلنشین و روزمره ارائه می‌دهد."
+  },
+  {
+    "id": "trussardi",
+    "name": "Trussardi",
+    "persian_name": "تروساردی",
+    "slug": "trussardi",
+    "logo": "/brands/trussardi.svg",
+    "description": "تروساردی، خانه مد ایتالیایی، با عطرهایی شیک، مدرن و اصیل که ترکیبی از ظرافت ایتالیایی و کیفیت بالاست، رایحه‌هایی ماندگار ارائه می‌دهد."
+  },
+  {
+    "id": "versace",
+    "name": "Versace",
+    "persian_name": "ورساچه",
+    "slug": "versace",
+    "logo": "/brands/versace.svg",
+    "description": "ورساچه، نماد تجمل و جسارت ایتالیایی، با عطرهایی پرشور، glamorous و متمایز، رایحه‌هایی برای افراد بااعتمادبه‌نفس و شیک‌پسند ارائه می‌دهد."
+  },
+  {
+    "id": "viktor-rolf",
+    "name": "Viktor & Rolf",
+    "persian_name": "ویکتور اند رولف",
+    "slug": "viktor-rolf",
+    "logo": "/brands/viktor-rolf.svg",
+    "description": "ویکتور اند رولف، خانه مد هلندی، با عطرهایی خلاقانه، جسور و هنری، رایحه‌هایی متمایز و اغواگر برای افراد نوآور و شیک‌پسند خلق می‌کند."
+  },
+  {
+    "id": "xerjoff",
+    "name": "Xerjoff",
+    "persian_name": "زرجوف",
+    "slug": "xerjoff",
+    "logo": "/brands/xerjoff.svg",
+    "description": "زرجوف برندی لوکس و هنری است که با استفاده از مواد اولیه نادر و ترکیبات پیچیده، عطرهایی نفیس، ماندگار و منحصربه‌فرد برای علاقه‌مندان به عطرهای خاص خلق می‌کند."
+  },
+  {
+    "id": "yves-saint-laurent",
+    "name": "Yves Saint Laurent",
+    "persian_name": "ایو سن لوران",
+    "slug": "yves-saint-laurent",
+    "logo": "/brands/yves-saint-laurent.svg",
+    "description": "ایو سن لوران، خانه مد و عطرسازی فرانسوی، با عطرهایی جسور، مدرن و لوکس، رایحه‌هایی متمایز و اغواگر برای افراد شیک‌پسند خلق می‌کند."
+  },
+  {
+    "id": "zara",
+    "name": "Zara",
+    "persian_name": "زارا",
+    "slug": "zara",
+    "logo": "/brands/zara.svg",
+    "description": "زارا، برند مد اسپانیایی، با عطرهایی متنوع، مدرن و مقرون‌به‌صرفه، رایحه‌هایی شیک و روزمره برای طیف گسترده‌ای از سلیقه‌ها ارائه می‌دهد."
+  }
+]

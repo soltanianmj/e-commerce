@@ -1,0 +1,736 @@
+/* app/brands/page.module.css */
+.pageWrapper {
+  width: 100%;
+  direction: rtl;
+  background: var(--primary-bg);
+  min-height: 100vh;
+}
+
+.breadcrumb {
+  background: var(--primary-bg);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.breadcrumbContainer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--secondary-text);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.breadcrumbLink {
+  color: var(--secondary-text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.breadcrumbLink:hover {
+  color: var(--primary-text);
+  background: var(--icon-bg);
+}
+
+.breadcrumbSeparator {
+  color: var(--secondary-text);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.breadcrumbCurrent {
+  color: var(--primary-text);
+  font-weight: 500;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px 2rem;
+  direction: rtl;
+}
+
+/* ===== Top Section - Like NavigationBar ===== */
+.topSection {
+  padding: 32px 0 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 32px;
+  background: var(--primary-bg);
+}
+
+.topSectionContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--secondary-text);
+  margin: 0;
+  text-align: right;
+  opacity: 0.8;
+}
+
+/* ===== Search Styles - Like SearchPopup ===== */
+.searchWrapper {
+  display: flex;
+  justify-content: right;
+  margin-bottom: 32px;
+}
+
+.searchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--icon-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.searchInputWrapper:focus-within {
+  border-color: var(--brand-bg);
+  background: var(--primary-bg);
+  box-shadow: 0 0 0 4px rgba(30, 59, 37, 0.12);
+}
+
+.searchIcon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.searchInputWrapper:focus-within .searchIcon {
+  opacity: 1;
+  color: var(--brand-bg);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 44px 14px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: var(--primary-text);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  text-align: right;
+  direction: rtl;
+}
+
+.searchInput::placeholder {
+  color: var(--secondary-text);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.searchInput:focus::placeholder {
+  opacity: 0.3;
+}
+
+.clearButton {
+  position: absolute;
+  left: 12px;
+  background: var(--border-color);
+  border: none;
+  border-radius: 50%;
+  color: var(--secondary-text);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.clearButton:hover {
+  background: var(--secondary-text);
+  color: var(--primary-bg);
+  transform: scale(1.1);
+}
+
+.clearButton:active {
+  transform: scale(0.92);
+}
+
+.loadingSpinner {
+  position: absolute;
+  left: 44px;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--border-color);
+  border-top-color: var(--brand-bg);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brandGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-bottom: 20px;
+  overflow: hidden;
+  direction: rtl;
+  border-radius: 8px;
+}
+
+.brandCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--primary-text);
+  height: 100%;
+  transition: background 0.2s ease;
+  position: relative;
+  padding: 0;
+  border-left: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--icon-bg);
+  cursor: pointer;
+  min-height: 120px;
+}
+
+.brandCard:hover {
+  background: var(--primary-bg);
+  z-index: 1;
+}
+
+.brandCard:active {
+  transform: scale(0.98);
+}
+
+.brandCard:nth-child(5n) {
+  border-left: none;
+}
+
+/* Remove border from last row for 5 columns */
+.brandCard:nth-last-child(-n + 5) {
+  border-bottom: none;
+}
+
+/* Fix for partial last row - 5 columns */
+.brandCard:nth-child(5n + 1):nth-last-child(-n + 4),
+.brandCard:nth-child(5n + 2):nth-last-child(-n + 3),
+.brandCard:nth-child(5n + 3):nth-last-child(-n + 2),
+.brandCard:nth-child(5n + 4):nth-last-child(-n + 1) {
+  border-bottom: none;
+}
+
+.brandContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 16px;
+  flex: 1;
+  text-align: center;
+  width: 100%;
+}
+
+.brandName {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--primary-text);
+  margin: 0;
+  text-align: center;
+  direction: rtl;
+  word-break: break-word;
+}
+
+.brandCard:hover .brandName {
+  color: var(--brand-bg);
+}
+
+.brandDescription {
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.5;
+  text-align: center;
+  direction: rtl;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== No Results - Like SearchPopup ===== */
+.noResults {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  background: var(--icon-bg);
+}
+
+.noResultsIcon {
+  color: var(--secondary-text);
+  opacity: 0.3;
+  margin-bottom: 16px;
+}
+
+.noResults h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0 0 8px;
+}
+
+.noResults p {
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin: 0;
+  max-width: 400px;
+}
+
+/* ===== Responsive - Exact match with NavigationBar ===== */
+
+/* Tablet (769px - 1024px) - matches nav bar padding: 0 24px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .breadcrumbContainer {
+    padding: 0 24px;
+  }
+
+  .container {
+    padding: 0 24px 1.5rem;
+  }
+
+  .brandGrid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .brandCard:nth-child(5n) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .brandCard:nth-child(4n) {
+    border-left: none;
+  }
+
+  .brandCard:nth-last-child(-n + 4) {
+    border-bottom: none;
+  }
+
+  .brandCard:nth-child(4n + 1):nth-last-child(-n + 3),
+  .brandCard:nth-child(4n + 2):nth-last-child(-n + 2),
+  .brandCard:nth-child(4n + 3):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+}
+
+/* Mobile (up to 768px) - matches nav bar padding: 0 16px */
+@media (max-width: 768px) {
+  .breadcrumb {
+    padding: 12px 0;
+  }
+
+  .breadcrumbContainer {
+    padding: 0 16px;
+    font-size: 14px;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .breadcrumbContainer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .breadcrumbLink {
+    font-size: 14px;
+    padding: 3px 6px;
+    flex-shrink: 0;
+  }
+
+  .breadcrumbCurrent {
+    font-size: 14px;
+    flex-shrink: 1;
+  }
+
+  .breadcrumbSeparator {
+    flex-shrink: 0;
+  }
+
+  .container {
+    padding: 0 16px 1rem;
+  }
+
+  .topSection {
+    padding: 20px 0 16px;
+    margin-bottom: 24px;
+  }
+
+  .topSectionContent {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .headerContent {
+    gap: 12px;
+    width: 100%;
+  }
+
+  .searchContainer {
+    max-width: 100%;
+  }
+
+  .searchInputWrapper {
+    border-radius: 10px;
+  }
+
+  .searchInput {
+    padding: 12px 40px 12px 12px;
+    font-size: 15px;
+  }
+
+  .searchIcon {
+    right: 12px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .clearButton {
+    left: 10px;
+  }
+
+  .clearButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .loadingSpinner {
+    left: 38px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .brandGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Fix: Only remove left border from the 2nd, 4th, 6th, etc. items */
+  .brandCard:nth-child(2n) {
+    border-left: none;
+  }
+
+  /* Fix: Items that are multiples of 2 should NOT have left border */
+  .brandCard:nth-child(odd) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  /* Fix: Remove bottom border from last row (2 columns) */
+  .brandCard:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  /* Fix: For partial last row with 2 columns */
+  .brandCard:nth-child(2n + 1):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+
+  .brandContent {
+    padding: 14px 10px;
+  }
+
+  .brandName {
+    font-size: 15px;
+  }
+
+  .brandDescription {
+    font-size: 12px;
+  }
+
+  .noResults {
+    padding: 40px 16px;
+  }
+
+  .noResults h3 {
+    font-size: 16px;
+  }
+
+  .noResults p {
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile (under 480px) - matches nav bar padding: 0 12px */
+@media (max-width: 480px) {
+  .breadcrumb {
+    padding: 10px 0;
+  }
+
+  .breadcrumbContainer {
+    padding: 0 12px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .breadcrumbLink {
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+
+  .breadcrumbCurrent {
+    font-size: 12px;
+  }
+
+  .breadcrumbSeparator {
+    width: 12px;
+    height: 12px;
+  }
+
+  .container {
+    padding: 0 12px 0.75rem;
+  }
+
+  .topSection {
+    padding: 16px 0 12px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .searchWrapper {
+    margin-bottom: 20px;
+  }
+
+  .searchInputWrapper {
+    border-radius: 8px;
+  }
+
+  .searchInput {
+    padding: 10px 36px 10px 10px;
+    font-size: 14px;
+  }
+
+  .searchIcon {
+    right: 10px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .clearButton {
+    left: 8px;
+  }
+
+  .clearButton svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .loadingSpinner {
+    left: 34px;
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+
+  .brandGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Fix: Same as above for small mobile */
+  .brandCard:nth-child(2n) {
+    border-left: none;
+  }
+
+  .brandCard:nth-child(odd) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .brandCard:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .brandCard:nth-child(2n + 1):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+
+  .brandContent {
+    padding: 10px 8px;
+  }
+
+  .brandName {
+    font-size: 14px;
+  }
+
+  .brandDescription {
+    font-size: 11px;
+  }
+
+  .noResults {
+    padding: 32px 12px;
+  }
+
+  .noResults h3 {
+    font-size: 15px;
+  }
+
+  .noResults p {
+    font-size: 13px;
+  }
+
+  .noResultsIcon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brandGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .brandCard:nth-child(2n) {
+    border-left: none;
+  }
+
+  .brandCard:nth-child(odd) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .brandCard:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .brandCard:nth-child(2n + 1):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+
+  .brandContent {
+    padding: 8px 6px;
+  }
+
+  .brandName {
+    font-size: 12px;
+  }
+
+  .brandDescription {
+    font-size: 10px;
+  }
+}
+
+/* Large Desktop (1400px+) - matches nav bar padding: 0 48px */
+@media (min-width: 1400px) {
+  .breadcrumbContainer {
+    padding: 0 48px;
+  }
+
+  .container {
+    padding: 0 48px 2rem;
+  }
+
+  .topSection {
+    padding: 40px 0 28px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .searchContainer {
+    max-width: 600px;
+  }
+
+  .brandContent {
+    padding: 24px 20px;
+  }
+
+  .brandName {
+    font-size: 20px;
+  }
+
+  .brandDescription {
+    font-size: 15px;
+  }
+}
+
+@media (hover: none) {
+  .breadcrumbLink:active {
+    background: var(--icon-bg);
+  }
+}

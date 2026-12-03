@@ -1,0 +1,362 @@
+/* BannerSlider.module.css */
+.wrapper {
+  width: 100%;
+  margin: 4rem 0;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.scrollWrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.scrollContainer {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 0;
+  direction: ltr;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  background: var(--brand-bg);
+  aspect-ratio: 1440 / 400;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.slideLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.slideImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Image Fallback */
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-bg);
+  color: var(--primary-bg);
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: inherit;
+  text-align: center;
+  padding: 20px;
+}
+
+.imageFallback span {
+  padding: 12px 24px;
+  background: var(--border-color);
+  color: var(--primary-text);
+  border-radius: 6px;
+  backdrop-filter: blur(2px);
+  max-width: 90%;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* Arrow buttons - matching SnapProductGrid style */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: var(--primary-text);
+  backdrop-filter: blur(4px);
+}
+
+.arrow:hover {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.arrow svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.5;
+}
+
+.arrowLeft {
+  left: 20px;
+}
+
+.arrowRight {
+  right: 20px;
+}
+
+/* Dots Container - matching SnapProductGrid */
+.dotsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px !important;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-color);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.dotActive {
+  background: var(--brand-bg);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.dot:hover:not(.dotActive) {
+  background: var(--secondary-text);
+}
+
+/* ===== Responsive - Exact match with NavigationBar ===== */
+
+/* Tablet (769px - 1024px) - matches nav bar padding: 0 24px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .arrow svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .arrowLeft {
+    left: 16px;
+  }
+
+  .arrowRight {
+    right: 16px;
+  }
+}
+
+/* Mobile (up to 768px) - matches nav bar padding: 0 16px */
+@media (max-width: 768px) {
+  .wrapper {
+    margin: 3rem 0;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .slide {
+    aspect-ratio: 768 / 300;
+  }
+
+  .arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .arrowLeft {
+    left: 12px;
+  }
+
+  .arrowRight {
+    right: 12px;
+  }
+
+  .imageFallback {
+    font-size: 16px;
+  }
+
+  .imageFallback span {
+    padding: 10px 20px;
+  }
+}
+
+/* Small Mobile (under 480px) - matches nav bar padding: 0 12px */
+@media (max-width: 480px) {
+  .wrapper {
+    margin: 2rem 0;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .slide {
+    aspect-ratio: 480 / 200;
+  }
+
+  .arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .arrowLeft {
+    left: 8px;
+  }
+
+  .arrowRight {
+    right: 8px;
+  }
+
+  .imageFallback {
+    font-size: 14px;
+  }
+
+  .imageFallback span {
+    padding: 8px 16px;
+  }
+}
+
+/* Extra Small Mobile (under 360px) */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 8px;
+  }
+
+  .arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .arrowLeft {
+    left: 4px;
+  }
+
+  .arrowRight {
+    right: 4px;
+  }
+
+  .imageFallback {
+    font-size: 12px;
+  }
+
+  .imageFallback span {
+    padding: 6px 12px;
+  }
+}
+
+/* Large Desktop (1400px+) - matches nav bar padding: 0 48px */
+@media (min-width: 1400px) {
+  .container {
+    padding: 0 48px;
+  }
+
+  .slide {
+    aspect-ratio: 1440 / 400;
+  }
+
+  .arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .arrow svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .arrowLeft {
+    left: 24px;
+  }
+
+  .arrowRight {
+    right: 24px;
+  }
+}
+
+@media (hover: none) {
+  .arrow {
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+  }
+
+  .arrow::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: -12px;
+    bottom: -12px;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 480px) and (hover: none) {
+  .arrow::after {
+    top: -16px;
+    left: -16px;
+    right: -16px;
+    bottom: -16px;
+  }
+}

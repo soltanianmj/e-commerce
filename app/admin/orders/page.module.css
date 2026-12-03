@@ -1,0 +1,701 @@
+/* app/admin/orders/page.module.css */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 32px; /* Matches nav bar: 0 32px */
+  background: var(--primary-bg);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin: 0;
+}
+
+.filtersSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 48px 12px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: right;
+  height: 48px;
+}
+
+.searchInput:focus {
+  border-color: var(--brand-bg);
+  box-shadow: var(--input-shadow);
+}
+
+.searchInput::placeholder {
+  color: var(--secondary-text);
+}
+
+.statusFilters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.statusFilterBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  background: var(--primary-bg);
+  color: var(--secondary-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+}
+
+.statusFilterBtn:hover {
+  border-color: var(--brand-bg);
+  color: var(--primary-text);
+}
+
+.statusFilterBtn.active {
+  border-color: var(--brand-bg);
+  background: var(--icon-bg);
+  color: var(--primary-text);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  background: var(--primary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 900px;
+}
+
+.table thead {
+  background: var(--border-color);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table th {
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-text);
+  white-space: nowrap;
+}
+
+.table th:first-child {
+  width: 48px;
+}
+
+.table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--primary-text);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.orderRow {
+  cursor: pointer;
+  transition: background 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.orderRow:hover {
+  background: var(--border-color);
+}
+
+.orderRow.expanded {
+  background: var(--border-color);
+}
+
+.colExpand {
+  text-align: center !important;
+}
+
+.expandBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text);
+  border-radius: 4px;
+  transition: all 0.2s;
+  margin: 0 auto;
+}
+
+.expandBtn:hover {
+  background: var(--border-color);
+  color: var(--primary-text);
+}
+
+.orderNumber {
+  font-weight: 600;
+  color: var(--brand-bg);
+  font-size: 13px;
+}
+
+.customerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.customerName {
+  font-weight: 500;
+}
+
+.customerPhone {
+  font-size: 12px;
+  color: var(--secondary-text);
+  direction: ltr;
+}
+
+.gatewayBadge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--border-color);
+  color: var(--secondary-text);
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.totalPrice {
+  font-weight: 700;
+  color: var(--brand-bg);
+  font-size: 15px;
+}
+
+/* Expanded Row */
+.expandedRow {
+  background: var(--icon-bg);
+}
+
+.expandedRow td {
+  padding: 0;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.expandedContent {
+  padding: 20px 24px;
+}
+
+.expandedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.expandedHeader h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0;
+}
+
+.expandedMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--secondary-text);
+}
+
+.expandedMeta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Customer Details Section */
+.customerDetailsSection {
+  background: var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.customerDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.customerDetailItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--primary-text);
+}
+
+/* Order Notes Section */
+.orderNotesSection {
+  background: var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.orderNotesItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--primary-text);
+}
+
+.detailIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--secondary-text);
+}
+
+.detailLabel {
+  font-weight: 600;
+  color: var(--secondary-text);
+  margin-left: 4px;
+}
+
+.detailValue {
+  word-break: break-word;
+}
+
+.itemsList {
+  overflow-x: auto;
+}
+
+.itemsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.itemsTable thead {
+  background: var(--border-color);
+}
+
+.itemsTable th {
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-text);
+  font-size: 12px;
+}
+
+.itemsTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 13px;
+}
+
+.itemImage {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  display: block;
+  margin: 0 auto;
+}
+
+.itemImageFallback {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border-color);
+  border-radius: 6px;
+  color: var(--secondary-text);
+  margin: 0 auto;
+}
+
+.itemImageFallback svg {
+  width: 20px;
+  height: 20px;
+}
+
+.noItemImage {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border-color);
+  border-radius: 6px;
+  font-size: 20px;
+  margin: 0 auto;
+}
+
+.itemTitle {
+  text-align: right;
+  font-weight: 500;
+}
+
+.itemTotal {
+  font-weight: 600;
+  color: var(--brand-bg);
+}
+
+.noItems {
+  padding: 20px;
+  text-align: center;
+  color: var(--secondary-text);
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+}
+
+.loadingSpinner {
+  color: var(--brand-bg);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--secondary-text);
+}
+
+.emptyState p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.error {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ============================================
+   Responsive - Matches Navigation Bar
+   ============================================ */
+
+/* Tablet (769px - 1024px) - matches nav bar 0 24px */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 24px 24px;
+  }
+
+  .table {
+    min-width: 800px;
+  }
+
+  .customerDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile (up to 768px) - matches nav bar 0 16px */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+
+  .title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .filtersSection {
+    gap: 12px;
+  }
+
+  .searchInput {
+    height: 44px;
+    font-size: 13px;
+    padding: 10px 44px 10px 12px;
+  }
+
+  .searchIcon {
+    right: 14px;
+    size: 18px;
+  }
+
+  .statusFilters {
+    gap: 6px;
+  }
+
+  .statusFilterBtn {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+
+  .table {
+    min-width: 700px;
+    font-size: 13px;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 8px;
+  }
+
+  .expandedContent {
+    padding: 16px;
+  }
+
+  .expandedHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .expandedMeta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .customerDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .customerDetailItem {
+    font-size: 12px;
+  }
+
+  .orderNotesItem {
+    font-size: 12px;
+  }
+
+  .itemsTable {
+    font-size: 12px;
+  }
+
+  .itemsTable th,
+  .itemsTable td {
+    padding: 8px 6px;
+  }
+
+  .itemImage,
+  .itemImageFallback,
+  .noItemImage {
+    width: 40px;
+    height: 40px;
+  }
+
+  .itemImageFallback svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Small Mobile (up to 480px) - matches nav bar 0 12px */
+@media (max-width: 480px) {
+  .container {
+    padding: 12px 12px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .searchInput {
+    height: 40px;
+    font-size: 12px;
+    padding: 8px 40px 8px 10px;
+  }
+
+  .searchIcon {
+    right: 12px;
+    size: 16px;
+  }
+
+  .statusFilterBtn {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+
+  .table {
+    min-width: 600px;
+    font-size: 12px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 6px;
+  }
+
+  .orderNumber {
+    font-size: 11px;
+  }
+
+  .customerName {
+    font-size: 12px;
+  }
+
+  .customerPhone {
+    font-size: 10px;
+  }
+
+  .totalPrice {
+    font-size: 13px;
+  }
+
+  .statusBadge {
+    font-size: 11px;
+    padding: 2px 10px;
+  }
+
+  .expandedContent {
+    padding: 12px;
+  }
+
+  .expandedHeader h3 {
+    font-size: 14px;
+  }
+
+  .expandedMeta {
+    font-size: 12px;
+  }
+
+  .customerDetailsSection {
+    padding: 12px;
+  }
+
+  .customerDetailItem {
+    font-size: 11px;
+  }
+
+  .orderNotesSection {
+    padding: 12px;
+  }
+
+  .orderNotesItem {
+    font-size: 11px;
+  }
+
+  .detailIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .itemsTable {
+    font-size: 11px;
+  }
+
+  .itemsTable th,
+  .itemsTable td {
+    padding: 6px 4px;
+  }
+
+  .itemImage,
+  .itemImageFallback,
+  .noItemImage {
+    width: 32px;
+    height: 32px;
+  }
+
+  .itemImageFallback svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .itemTitle {
+    font-size: 11px;
+  }
+}
+
+/* Large Desktop (1400px+) - matches nav bar 0 48px */
+@media (min-width: 1400px) {
+  .container {
+    padding: 24px 48px;
+  }
+}

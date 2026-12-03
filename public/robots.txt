@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /admin
+Disallow: /payment
+Disallow: /*?*       # Optional: block query strings
+Disallow: /*&*       # Optional: block query strings
+
+# Crawl-delay: 5    # Uncomment if needed
+
+# Sitemaps
+Sitemap: https://avelisse.ir/sitemap.xml
+Sitemap: https://avelisse.ir/sitemap-static.xml
+Sitemap: https://avelisse.ir/sitemap-product.xml
+Sitemap: https://avelisse.ir/sitemap-fragrance.xml
+Sitemap: https://avelisse.ir/sitemap-brands.xml

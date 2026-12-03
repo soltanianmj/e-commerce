@@ -1,0 +1,651 @@
+/* app/components/SearchPopup/SearchPopup.module.css */
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Popup */
+.popup {
+  background: var(--primary-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header - Like AuthPopup */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  background: var(--primary-bg);
+  z-index: 10;
+  min-height: 64px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.closeButton {
+  background: var(--icon-bg);
+  border: none;
+  border-radius: 8px;
+  color: var(--secondary-text);
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: var(--border-color);
+  color: var(--primary-text);
+}
+
+.closeButton:active {
+  transform: scale(0.92);
+}
+
+/* Search Section */
+.searchSection {
+  padding: 16px 20px 8px;
+}
+
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--icon-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.searchInputWrapper:focus-within {
+  border-color: var(--brand-bg);
+  background: var(--primary-bg);
+  box-shadow: var(--input-shadow);
+}
+
+.searchIcon {
+  position: absolute;
+  right: 14px;
+  color: var(--secondary-text);
+  opacity: 0.6;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 44px 14px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: var(--primary-text);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--secondary-text);
+  opacity: 0.5;
+}
+
+.clearButton {
+  position: absolute;
+  left: 12px;
+  background: var(--border-color);
+  border: none;
+  border-radius: 50%;
+  color: var(--secondary-text);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.clearButton:hover {
+  background: var(--secondary-text);
+  color: var(--primary-bg);
+}
+
+.loadingSpinner {
+  position: absolute;
+  left: 44px;
+  animation: spin 0.8s linear infinite;
+  color: var(--brand-bg);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Content */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0 16px;
+}
+
+/* Loading State */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 16px;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+  color: var(--brand-bg);
+}
+
+.loadingState p {
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+/* Error State */
+.errorState {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 12px 20px;
+  background: var(--border-color);
+  border-radius: 12px;
+  color: #dc2626;
+}
+
+.errorIcon {
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.errorState p {
+  margin: 0;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Recent Searches */
+.recentSection {
+  padding: 12px 20px;
+}
+
+.recentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.recentTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-text);
+}
+
+.clearRecentBtn {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.clearRecentBtn:hover {
+  background: var(--icon-bg);
+  color: var(--primary-text);
+}
+
+.recentList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secondary-text);
+  transition: all 0.2s ease;
+  font-family: inherit;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.recentItem:hover {
+  background: var(--icon-bg);
+  color: var(--primary-text);
+}
+
+.recentIcon {
+  flex-shrink: 0;
+  color: var(--secondary-text);
+  opacity: 0.6;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.emptyIcon {
+  color: var(--secondary-text);
+  opacity: 0.3;
+  margin-bottom: 16px;
+}
+
+.emptyState h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin: 0 0 8px;
+}
+
+.emptyState p {
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin: 0;
+  max-width: 400px;
+}
+
+/* Results */
+.resultsSection {
+  padding: 0 4px;
+}
+
+.resultsHeader {
+  padding: 8px 16px 4px;
+}
+
+.resultsCount {
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resultItem {
+  display: flex;
+  gap: 14px;
+  padding: 10px 16px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-radius: 8px;
+  margin: 0 4px;
+  align-items: center;
+}
+
+.resultItem:hover {
+  background: var(--icon-bg);
+}
+
+.resultImage {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--icon-bg);
+}
+
+.resultImageSrc {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resultImageFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text);
+  background: var(--icon-bg);
+}
+
+.resultDetails {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resultTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary-text);
+  margin: 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.resultTitleEn {
+  font-size: 13px;
+  color: var(--secondary-text);
+  opacity: 0.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+.content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .popup {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: 12px;
+  }
+
+  .header {
+    padding: 12px 16px;
+    min-height: 60px;
+  }
+
+  .closeButton {
+    padding: 6px;
+  }
+
+  .closeButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .searchSection {
+    padding: 12px 16px 6px;
+  }
+
+  .searchInput {
+    font-size: 15px;
+    padding: 12px 40px 12px 12px;
+  }
+
+  .searchInputWrapper {
+    border-radius: 10px;
+  }
+
+  .searchIcon {
+    right: 12px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .clearButton {
+    left: 10px;
+  }
+
+  .loadingSpinner {
+    left: 38px;
+  }
+
+  .resultItem {
+    padding: 8px 12px;
+    gap: 12px;
+  }
+
+  .resultImage {
+    width: 48px;
+    height: 48px;
+  }
+
+  .resultTitle {
+    font-size: 14px;
+  }
+
+  .resultTitleEn {
+    font-size: 12px;
+  }
+
+  .recentSection {
+    padding: 10px 16px;
+  }
+
+  .recentItem {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .emptyState {
+    padding: 30px 16px;
+  }
+
+  .emptyState h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 8px;
+  }
+
+  .popup {
+    border-radius: 10px;
+    max-height: 98vh;
+  }
+
+  .header {
+    padding: 10px 12px;
+    min-height: 56px;
+  }
+
+  .closeButton {
+    padding: 4px;
+  }
+
+  .closeButton svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .searchSection {
+    padding: 10px 12px 4px;
+  }
+
+  .searchInputWrapper {
+    border-radius: 8px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+    padding: 10px 36px 10px 10px;
+  }
+
+  .searchIcon {
+    right: 10px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .clearButton {
+    left: 8px;
+  }
+
+  .clearButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .loadingSpinner {
+    left: 34px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .resultItem {
+    padding: 6px 10px;
+    gap: 10px;
+  }
+
+  .resultImage {
+    width: 40px;
+    height: 40px;
+  }
+
+  .resultTitle {
+    font-size: 13px;
+  }
+
+  .resultTitleEn {
+    font-size: 11px;
+  }
+
+  .recentSection {
+    padding: 8px 12px;
+  }
+
+  .recentTitle {
+    font-size: 13px;
+  }
+
+  .recentItem {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .recentIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .emptyState {
+    padding: 24px 12px;
+  }
+
+  .emptyState h3 {
+    font-size: 15px;
+  }
+
+  .emptyState p {
+    font-size: 13px;
+  }
+
+  .emptyIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .errorState {
+    padding: 12px 16px;
+    margin: 8px 12px;
+  }
+
+  .errorState p {
+    font-size: 13px;
+  }
+
+  .resultsHeader {
+    padding: 6px 12px 2px;
+  }
+
+  .resultsCount {
+    font-size: 13px;
+  }
+}

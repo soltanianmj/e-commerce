@@ -1,0 +1,31 @@
+[
+  {
+    "id": "fragrance",
+    "name": "عطر",
+    "slug": "fragrance",
+    "icon": "/icons/fragrance.svg",
+    "description": "عطر و ادکلن و خوشبوکننده بدن",
+    "children": [
+      {
+        "id": "eudoclon",
+        "name": "عطر و ادکلن",
+        "slug": "eudoclon",
+        "children": [
+          { "id": "for-women", "name": "زنانه", "slug": "for-women" },
+          { "id": "for-men", "name": "مردانه", "slug": "for-men" },
+          { "id": "unisex", "name": "زنانه و مردانه", "slug": "unisex" },
+          { "id": "giftset", "name": "گیفت ست", "slug": "giftset" }
+        ]
+      },
+      {
+        "id": "body-freshener",
+        "name": "خوشبوکننده بدن",
+        "slug": "body-freshener",
+        "children": [
+          { "id": "spray", "name": "اسپری", "slug": "spray" },
+          { "id": "body-splash", "name": "بادی اسپلش", "slug": "body-splash" }
+        ]
+      }
+    ]
+  }
+]

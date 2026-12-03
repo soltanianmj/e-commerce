@@ -1,0 +1,559 @@
+/* app/components/AuthPopup.module.css */
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #00000066;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Popup */
+.popup {
+  background: var(--primary-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  max-width: 420px;
+  width: 100%;
+  max-height: 90vh;
+  box-shadow: 0 24px 80px #00000026;
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  background: var(--primary-bg);
+  z-index: 10;
+  min-height: 64px;
+}
+
+.closeButton {
+  background: var(--icon-bg);
+  border: none;
+  border-radius: 8px;
+  color: var(--secondary-text);
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: var(--border-color);
+  color: var(--primary-text);
+}
+
+.closeButton:active {
+  transform: scale(0.92);
+}
+
+/* Content */
+.content {
+  padding: 24px 28px 32px;
+}
+
+.titleSection {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logoWrapper {
+  display: inline-block;
+  margin-bottom: 20px;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.logoWrapper:hover {
+  opacity: 0.85;
+}
+
+.logoImage {
+  height: auto;
+  width: auto;
+  max-height: 44px;
+}
+
+/* .title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin: 0 0 8px 0;
+  letter-spacing: 0.3px;
+} */
+
+.subtitle {
+  font-size: 15px;
+  color: var(--secondary-text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Phone Section */
+.phoneSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--icon-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--brand-bg);
+  background: var(--primary-bg);
+  box-shadow: var(--input-shadow);
+}
+
+.inputLeftContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  border-right: 1px solid var(--border-color);
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 54px;
+}
+
+.inputIcon {
+  color: var(--secondary-text);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.inputPrefix {
+  color: var(--secondary-text);
+  font-size: 16px;
+  font-weight: 500;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 12px 16px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: var(--primary-text);
+  font-size: 16px;
+  font-family: inherit;
+  direction: ltr;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--secondary-text);
+  opacity: 0.5;
+  font-family: inherit;
+  direction: rtl;
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorText {
+  color: var(--brand-bg);
+  font-size: 13px;
+  padding-right: 4px;
+}
+
+/* Submit Button - UPDATED with better styling */
+.submitButton {
+  width: 100%;
+  padding: 16px;
+  background: var(--brand-bg);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+}
+
+.submitButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Terms Section */
+.termsSection {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.termsText {
+  font-size: 13px;
+  color: var(--secondary-text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.termsLink {
+  background: none;
+  border: none;
+  color: var(--brand-bg);
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: all 0.2s ease;
+  text-decoration: underline;
+}
+
+.termsLink:hover {
+  color: var(--brand-bg);
+  text-decoration: underline;
+}
+
+/* OTP Section */
+.otpSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.otpHint {
+  text-align: center;
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.otpInputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  direction: ltr;
+}
+
+.otpInput {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--icon-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--primary-text);
+  transition: all 0.2s ease;
+  direction: ltr;
+}
+
+.otpInput:focus {
+  outline: none;
+  border-color: var(--brand-bg);
+  background: var(--primary-bg);
+  box-shadow: 0 0 0 3px rgba(30, 59, 37, 0.15);
+}
+
+.otpInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Timer Section */
+.timerSection {
+  text-align: center;
+  padding: 4px 0;
+}
+
+.timerText {
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+.resendButton {
+  background: none;
+  border: none;
+  color: var(--brand-bg);
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px 8px;
+}
+
+.resendButton:hover:not(:disabled) {
+  color: #c4163a;
+  text-decoration: underline;
+}
+
+.resendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.resendButton:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.backLink {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  transition: all 0.2s ease;
+  align-self: center;
+}
+
+.backLink:hover {
+  color: var(--primary-text);
+}
+
+.backLink:active {
+  transform: scale(0.92);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .popup {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: 12px;
+  }
+
+  .content {
+    padding: 20px 20px 28px;
+  }
+
+  /* .title {
+    font-size: 22px;
+  } */
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .logoImage {
+    max-height: 38px;
+  }
+
+  .inputLeftContent {
+    min-height: 48px;
+    padding: 0 10px 0 6px;
+  }
+
+  .inputPrefix {
+    font-size: 14px;
+  }
+
+  .input {
+    padding: 14px 10px 14px 14px;
+    font-size: 15px;
+  }
+
+  .otpInput {
+    width: 44px;
+    height: 52px;
+    font-size: 22px;
+  }
+
+  .otpInputs {
+    gap: 8px;
+  }
+
+  .submitButton {
+    padding: 14px;
+    font-size: 15px;
+    min-height: 52px;
+  }
+
+  .header {
+    padding: 14px 16px;
+    min-height: 60px;
+  }
+}
+
+@media (max-width: 380px) {
+  .otpInput {
+    width: 38px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .otpInputs {
+    gap: 6px;
+  }
+
+  .content {
+    padding: 16px 16px 24px;
+  }
+
+  /* .title {
+    font-size: 20px;
+  } */
+
+  .logoImage {
+    max-height: 34px;
+  }
+
+  .inputLeftContent {
+    min-height: 44px;
+    padding: 0 8px 0 4px;
+  }
+
+  .inputPrefix {
+    font-size: 13px;
+  }
+
+  .input {
+    padding: 12px 8px 12px 12px;
+    font-size: 14px;
+  }
+
+  .submitButton {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .popup {
+    max-width: 460px;
+  }
+
+  /* .title {
+    font-size: 26px;
+  } */
+
+  .logoImage {
+    max-height: 48px;
+  }
+
+  .inputLeftContent {
+    min-height: 58px;
+    padding: 0 14px 0 10px;
+  }
+
+  .input {
+    padding: 18px 14px 18px 18px;
+    font-size: 17px;
+  }
+
+  .otpInput {
+    width: 54px;
+    height: 62px;
+    font-size: 26px;
+  }
+
+  .submitButton {
+    padding: 18px;
+    font-size: 17px;
+    min-height: 60px;
+  }
+}
+
+/* Dark scrollbar for the popup */
+.popup::-webkit-scrollbar {
+  width: 4px;
+}
+
+.popup::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.popup::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-text);
+}

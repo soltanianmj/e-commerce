@@ -1,0 +1,70 @@
+/* app/components/ThemeToggle/ThemeToggle.module.css */
+.themeToggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: none;
+  background: var(--icon-bg);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text);
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.themeToggle:hover {
+  background: var(--border-color);
+  color: var(--primary-text);
+  transform: scale(1.05);
+}
+
+.themeToggle:active {
+  transform: scale(0.92);
+}
+
+.themeToggleInner {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  position: absolute;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sunIcon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+.moonIcon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Light theme - show sun, hide moon */
+[data-theme="light"] .sunIcon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="light"] .moonIcon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.themeToggle:active::after {
+  transform: scale(1.5);
+  transition: all 0s;
+}

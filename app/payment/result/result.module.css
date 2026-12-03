@@ -1,0 +1,118 @@
+/* app/payment/result/result.module.css */
+
+.container {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--primary-bg);
+}
+
+.card {
+  max-width: 480px;
+  width: 100%;
+  background: var(--primary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 48px 32px;
+  text-align: center;
+  /* box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04); */
+}
+
+.iconWrapper {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.iconWrapper.success {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.iconWrapper.failed {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.iconWrapper.error {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 12px;
+}
+
+.message {
+  font-size: 1.5rem;
+  color: var(--secondary-text);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.orderNumber {
+  font-size: 1.5rem;
+  color: var(--secondary-text);
+  margin-bottom: 28px;
+  padding: 12px 16px;
+  background: var(--icon-bg);
+  border-radius: 12px;
+}
+
+.orderNumber span {
+  font-weight: 700;
+  color: var(--primary-text);
+  font-family: "UbuntuCustom", "Ubuntu", sans-serif;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  background: var(--brand-bg);
+  color: white;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+.primaryBtn:hover {
+  opacity: 0.9;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  background: transparent;
+  color: var(--primary-text);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.secondaryBtn:hover {
+  background: var(--icon-bg);
+}

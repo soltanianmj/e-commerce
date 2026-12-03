@@ -1,0 +1,132 @@
+/* components/Pagination/Pagination.module.css */
+.paginationWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.paginationInfo {
+  font-size: 14px;
+  color: var(--secondary-text);
+  white-space: nowrap;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paginationControls :global(.ant-pagination) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+}
+
+.paginationControls :global(.ant-pagination-item) {
+  min-width: 36px;
+  height: 36px;
+  line-height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paginationControls :global(.ant-pagination-item-active) {
+  background: var(--brand-bg);
+  border-color: var(--brand-bg);
+  color: var(--primary-text);
+}
+
+.paginationControls :global(.ant-pagination-item-active a) {
+  color: var(--primary-bg);
+}
+
+.paginationControls :global(.ant-pagination-prev),
+.paginationControls :global(.ant-pagination-next) {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paginationControls :global(.ant-pagination-prev button),
+.paginationControls :global(.ant-pagination-next button) {
+  color: var(--primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.paginationControls :global(.ant-pagination-prev:hover),
+.paginationControls :global(.ant-pagination-next:hover) {
+  background: var(--icon-bg);
+  border-color: var(--brand-bg);
+}
+
+.paginationControls :global(.ant-pagination-prev.ant-pagination-disabled),
+.paginationControls :global(.ant-pagination-next.ant-pagination-disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginationControls :global(.ant-pagination-prev.ant-pagination-disabled:hover),
+.paginationControls
+  :global(.ant-pagination-next.ant-pagination-disabled:hover) {
+  background: var(--primary-bg);
+  border-color: var(--border-color);
+}
+
+.paginationArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--primary-text);
+}
+
+.paginationControls :global(.ant-pagination-jump-prev),
+.paginationControls :global(.ant-pagination-jump-next) {
+  min-width: 36px;
+  height: 36px;
+  line-height: 36px;
+  color: var(--secondary-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paginationControls
+  :global(.ant-pagination-jump-prev .ant-pagination-item-container),
+.paginationControls
+  :global(.ant-pagination-jump-next .ant-pagination-item-container) {
+  color: var(--secondary-text);
+}
+
+.paginationControls :global(.ant-pagination-disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Responsive */

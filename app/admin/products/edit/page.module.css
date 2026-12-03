@@ -1,0 +1,641 @@
+/* app/admin/products/edit-list/page.module.css */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  background: var(--primary-bg);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin: 0;
+}
+
+.createButton {
+  padding: 10px 24px;
+  background: var(--brand-bg);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.createButton:hover {
+  opacity: 0.9;
+}
+
+.searchSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: right;
+  height: 48px;
+}
+
+.searchInput:focus {
+  border-color: var(--brand-bg);
+  background: var(--primary-bg);
+  box-shadow: var(--input-shadow);
+}
+
+.searchInput::placeholder {
+  color: var(--secondary-text);
+}
+
+.productCountButton {
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--primary-text);
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+  white-space: nowrap;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  background: var(--primary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+  min-width: 900px;
+}
+
+.table thead {
+  background: var(--border-color);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table th {
+  padding: 16px 12px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-text);
+  white-space: nowrap;
+}
+
+.table th:nth-child(1) {
+  width: 10%;
+} /* Image */
+.table th:nth-child(2) {
+  width: 16%;
+} /* Title (Persian) */
+.table th:nth-child(3) {
+  width: 14%;
+} /* Title (English) */
+.table th:nth-child(4) {
+  width: 12%;
+} /* Slug */
+.table th:nth-child(5) {
+  width: 12%;
+} /* Price */
+.table th:nth-child(6) {
+  width: 10%;
+}
+
+.table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--primary-text);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table tbody tr {
+  transition: background 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table tbody tr:hover {
+  background: var(--border-color);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.productImage {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: #fff;
+  display: block;
+  margin: 0 auto;
+}
+
+.noImage {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  color: var(--secondary-text);
+  font-size: 12px;
+  margin: 0 auto;
+}
+
+.productTitle {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.productTitleEn {
+  color: var(--secondary-text);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.productSlug {
+  color: var(--secondary-text);
+  direction: ltr;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--brand-bg);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  width: 100%;
+  max-width: 100px;
+}
+
+.editButton:hover {
+  opacity: 0.9;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+}
+
+.loadingSpinner {
+  color: var(--brand-bg);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--secondary-text);
+}
+
+.emptyState p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.error {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container {
+    padding: 24px 24px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .table {
+    min-width: 800px;
+  }
+
+  .table th:nth-child(2) {
+    width: 14%;
+  }
+  .table th:nth-child(3) {
+    width: 12%;
+  }
+  .table th:nth-child(4) {
+    width: 10%;
+  }
+  .table th:nth-child(5) {
+    width: 12%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+
+  .title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .createButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .searchSection {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  .searchInput {
+    max-width: 100%;
+    min-width: auto;
+    height: 44px;
+  }
+
+  .productCountButton {
+    height: 44px;
+    font-size: 13px;
+    padding: 10px 20px;
+  }
+
+  .table {
+    min-width: 700px;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .table th {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+
+  .productImage {
+    width: 40px;
+    height: 40px;
+  }
+
+  .noImage {
+    width: 40px;
+    height: 40px;
+    font-size: 9px;
+  }
+
+  .productTitleEn {
+    font-size: 11px;
+  }
+
+  .productSlug {
+    font-size: 11px;
+  }
+
+  .editButton {
+    padding: 6px 10px;
+    font-size: 11px;
+    max-width: 80px;
+  }
+
+  .error {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .loadingContainer {
+    padding: 60px 20px;
+  }
+
+  .emptyState {
+    padding: 60px 20px;
+  }
+
+  .emptyState p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 12px 12px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .createButton {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .searchInput {
+    height: 40px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .productCountButton {
+    height: 40px;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+
+  .table {
+    min-width: 600px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  .table th {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+
+  .productTitleEn {
+    font-size: 10px;
+  }
+
+  .productSlug {
+    font-size: 10px;
+  }
+
+  .editButton {
+    font-size: 10px;
+    padding: 4px 8px;
+    max-width: 65px;
+    gap: 3px;
+  }
+
+  .editButton svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .error {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .loadingContainer {
+    padding: 40px 16px;
+  }
+
+  .loadingSpinner {
+    width: 36px;
+    height: 36px;
+  }
+
+  .emptyState {
+    padding: 40px 16px;
+  }
+
+  .emptyState p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 8px 8px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .createButton {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .searchInput {
+    height: 36px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .productCountButton {
+    height: 36px;
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .table {
+    min-width: 500px;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 4px;
+    font-size: 9px;
+  }
+
+  .table th {
+    font-size: 9px;
+    padding: 6px 3px;
+  }
+
+  .productImage {
+    width: 32px;
+    height: 32px;
+  }
+
+  .noImage {
+    width: 32px;
+    height: 32px;
+    font-size: 7px;
+  }
+
+  .productTitleEn {
+    font-size: 9px;
+  }
+
+  .productSlug {
+    font-size: 9px;
+  }
+
+  .editButton {
+    font-size: 8px;
+    padding: 3px 6px;
+    max-width: 50px;
+    gap: 2px;
+  }
+
+  .editButton svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .stockAvailable,
+  .stockUnavailable {
+    font-size: 9px;
+  }
+
+  .error {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .container {
+    padding: 32px 48px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .createButton {
+    padding: 12px 32px;
+    font-size: 15px;
+  }
+
+  .searchInput {
+    height: 52px;
+    font-size: 15px;
+    padding: 14px 20px;
+  }
+
+  .productCountButton {
+    height: 52px;
+    font-size: 15px;
+    padding: 14px 28px;
+  }
+
+  .table {
+    min-width: 1000px;
+  }
+
+  .table th,
+  .table td {
+    padding: 18px 16px;
+    font-size: 15px;
+  }
+
+  .table th {
+    font-size: 15px;
+  }
+
+  .productImage {
+    width: 70px;
+    height: 70px;
+  }
+
+  .noImage {
+    width: 70px;
+    height: 70px;
+    font-size: 14px;
+  }
+
+  .productTitleEn {
+    font-size: 14px;
+  }
+
+  .productSlug {
+    font-size: 14px;
+  }
+
+  .editButton {
+    padding: 10px 20px;
+    font-size: 14px;
+    max-width: 110px;
+  }
+}

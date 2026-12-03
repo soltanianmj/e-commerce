@@ -1,0 +1,631 @@
+.wrapper {
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+  direction: rtl;
+}
+
+.headerTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.grid {
+  display: grid;
+  margin-bottom: 20px;
+  overflow: hidden;
+  direction: rtl;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--primary-text);
+  height: 100%;
+  transition: background 0.2s ease;
+  position: relative;
+  padding: 0;
+  border-left: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--icon-bg);
+}
+
+.outOfStockCard {
+  opacity: 0.7;
+}
+
+.card:hover:not(.outOfStockCard) {
+  background: var(--primary-bg);
+}
+
+.card:active:not(.outOfStockCard) {
+  transform: scale(0.98);
+}
+
+.card:nth-last-child(-n + 5) {
+  border-bottom: none;
+}
+
+.card:nth-child(5n + 1):nth-last-child(-n + 4),
+.card:nth-child(5n + 2):nth-last-child(-n + 3),
+.card:nth-child(5n + 3):nth-last-child(-n + 2),
+.card:nth-child(5n + 4):nth-last-child(-n + 1) {
+  border-bottom: none;
+}
+
+.imageContainer {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: var(--primary-bg);
+  width: 100%;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  background: white;
+}
+
+.card:hover:not(.outOfStockCard) .image {
+  transform: scale(1.03);
+}
+
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--brand-bg);
+  color: var(--primary-bg);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.imageFallback svg {
+  width: 48px;
+  height: 48px;
+  color: var(--primary-bg);
+  opacity: 0.5;
+}
+
+.imageFallback span {
+  font-size: 16px;
+  color: var(--primary-bg);
+}
+
+.outOfStockBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--border-color);
+  color: var(--primary-text);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.outOfStockImage {
+  opacity: 0.6;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  flex: 1;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--primary-text);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: right;
+  direction: rtl;
+  min-height: 50px;
+  word-break: break-word;
+  padding: 0 2px;
+}
+
+.priceContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  direction: rtl;
+}
+
+.discountBadge {
+  flex: 0 0 auto;
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ef4056;
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0 6px;
+  font-family: inherit;
+}
+
+.noDiscountBadge {
+  background-color: var(--border-color);
+  color: var(--primary-text);
+  font-size: 14px;
+}
+
+.priceInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-text);
+  line-height: 1.2;
+}
+
+.discountedPrice {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-text);
+  line-height: 1.2;
+}
+
+.originalPrice {
+  font-size: 14px;
+  color: var(--secondary-text);
+  text-decoration: line-through;
+  opacity: 0.6;
+  line-height: 1.2;
+}
+
+.noDiscountText {
+  font-size: 14px;
+  color: var(--secondary-text);
+  opacity: 0.7;
+  line-height: 1.2;
+}
+
+.pagination {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  min-height: 36px;
+  direction: rtl;
+}
+
+.loadMore {
+  min-width: 180px;
+  height: 48px;
+  background: var(--icon-bg);
+  color: var(--primary-text);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  border: none;
+  font-family: inherit;
+  border-radius: 4px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loadMore:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.loadMore:active:not(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loadMore:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0;
+  width: 100%;
+}
+
+.loadingSpinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--border-color);
+  border-top: 2.5px solid var(--brand-bg);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingText {
+  color: var(--secondary-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.errorMessage {
+  color: var(--brand-bg);
+  font-size: 16px;
+  text-align: center;
+  padding: 8px 16px;
+  background: rgba(237, 26, 68, 0.04);
+  border-radius: 6px;
+  border: 1px solid rgba(237, 26, 68, 0.08);
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 2px;
+}
+
+.noMore {
+  text-align: center;
+  color: var(--primary-text);
+  font-size: 16px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.emptyState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 400px;
+  direction: rtl;
+}
+
+.emptyState p {
+  margin: 0;
+  color: var(--secondary-text);
+}
+
+/* ===== Responsive - Matching Navigation Bar ===== */
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+  .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .card:nth-child(4n) {
+    border-left: none;
+  }
+
+  .card:nth-child(5n) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .card:nth-last-child(-n + 4) {
+    border-bottom: none;
+  }
+
+  .card:nth-child(4n + 1):nth-last-child(-n + 3),
+  .card:nth-child(4n + 2):nth-last-child(-n + 2),
+  .card:nth-child(4n + 3):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+}
+
+/* Mobile (up to 768px) */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .card:nth-child(3n) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .card:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .card:nth-child(2n + 1):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+
+  .content {
+    padding: 8px;
+  }
+
+  .loadMore {
+    min-width: 140px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 8px;
+  }
+
+  .loadingSpinner {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+  }
+
+  .discountBadge {
+    min-width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .price,
+  .discountedPrice {
+    font-size: 16px;
+  }
+
+  .originalPrice {
+    font-size: 14px;
+  }
+
+  .noDiscountText {
+    font-size: 14px;
+  }
+
+  .priceContainer {
+    min-height: 50px;
+    gap: 6px;
+  }
+
+  .outOfStockBadge {
+    top: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+
+  .title {
+    font-size: 16px;
+    min-height: 45px;
+  }
+
+  .imageFallback svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .imageFallback span {
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile (up to 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .card:nth-child(3n) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .card:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .card:nth-child(2n + 1):nth-last-child(-n + 1) {
+    border-bottom: none;
+  }
+
+  .content {
+    padding: 8px;
+  }
+
+  .loadMore {
+    min-width: 120px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .loadingSpinner {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+  }
+
+  .loadingText {
+    font-size: 14px;
+  }
+
+  .discountBadge {
+    min-width: 34px;
+    height: 34px;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+
+  .emptyState {
+    padding: 30px 12px;
+    height: 300px;
+  }
+
+  .price,
+  .discountedPrice {
+    font-size: 15px;
+  }
+
+  .originalPrice {
+    font-size: 13px;
+  }
+
+  .noDiscountText {
+    font-size: 13px;
+  }
+
+  .priceContainer {
+    min-height: 44px;
+    gap: 6px;
+  }
+
+  .outOfStockBadge {
+    top: 6px;
+    right: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+
+  .title {
+    font-size: 14px;
+    min-height: 40px;
+    padding: 0 2px;
+  }
+
+  .headerTitle {
+    font-size: 18px;
+  }
+
+  .imageFallback svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .imageFallback span {
+    font-size: 12px;
+  }
+}
+
+/* Very Small Mobile (up to 360px) */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 6px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .card:nth-child(3n) {
+    border-left: 1px solid var(--border-color);
+  }
+
+  .content {
+    padding: 6px;
+  }
+
+  .discountBadge {
+    min-width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .price,
+  .discountedPrice {
+    font-size: 14px;
+  }
+
+  .originalPrice {
+    font-size: 12px;
+  }
+
+  .noDiscountText {
+    font-size: 12px;
+  }
+
+  .priceContainer {
+    min-height: 40px;
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 13px;
+    min-height: 36px;
+  }
+
+  .loadMore {
+    height: 34px;
+    font-size: 12px;
+    min-width: 90px;
+    padding: 0 10px;
+  }
+
+  .imageFallback svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .imageFallback span {
+    font-size: 11px;
+  }
+}
+
+/* Large Desktop (1400px and above) */
+@media (min-width: 1400px) {
+  .container {
+    padding: 0 48px;
+  }
+}
